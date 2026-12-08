@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Calcul long avec Worker</title>
+</head>
+
+<body>
+  <button id="calculer">Calculer un milliard</button>
+  <button id="test">Tester le clic</button>
+  <p id="resultat"></p>
+  <p id="progression"></p>
+
+  <script>
+    // Récupération des boutons et des zones d'affichage.
+    const calculer = document.querySelector("#calculer");
+    const test = document.querySelector("#test");
+    const resultat = document.querySelector("#resultat");
+    const progression = document.querySelector("#progression");
+
+    // Création du Worker qui exécutera le calcul dans un thread séparé.
+    const worker = new Worker("./src/worker.js");
+
+    // Au clic, on informe l'utilisateur puis on lance le calcul.
+    calculer.addEventListener("click", function () {
+      resultat.textContent = "Calcul en cours...";
+      progression.textContent = "Progression : 0";
+
+      // Le nombre envoyé au Worker représente la limite d'itérations.
+      worker.postMessage(1000000000);
+    });
+
+    // Bouton simple permettant de vérifier que les interactions fonctionnent.
+    test.addEventListener("click", function () {
+      resultat.textContent = "Le clic fonctionne !";
+    });
+
+    // Réception des mises à jour envoyées régulièrement par le Worker.
+    worker.addEventListener("message", function (event) {
+      progression.textContent = "Progression : " + event.data;
+    });
+  </script>
+</body>
+
+</html>
