@@ -12,5 +12,5 @@ self.addEventListener("message", function (event) {
     i++;
   }
 
-  self.postMessage(🍕);
+  self.postMessage("🍕");
 });
